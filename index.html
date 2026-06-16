@@ -1,1 +1,380 @@
- <h1>Yuchen Shi</h1>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Edward Yuchen Shi | Student Profile</title>
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --card: #ffffff;
+      --text: #172033;
+      --muted: #5f6c7b;
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --line: #d8e0ee;
+      --soft: #eaf1ff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: Arial, Helvetica, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      padding: 70px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 42px;
+      margin-bottom: 12px;
+      letter-spacing: 0.5px;
+    }
+
+    header p {
+      font-size: 18px;
+      max-width: 760px;
+      margin: 0 auto;
+      opacity: 0.95;
+    }
+
+    nav {
+      background: white;
+      border-bottom: 1px solid var(--line);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    nav .nav-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: center;
+      gap: 26px;
+      padding: 14px 20px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--primary-dark);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 15px;
+    }
+
+    nav a:hover {
+      color: var(--primary);
+    }
+
+    main {
+      max-width: 1080px;
+      margin: 36px auto;
+      padding: 0 20px 50px;
+    }
+
+    section {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 30px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+
+    h2 {
+      font-size: 26px;
+      margin-bottom: 16px;
+      color: var(--primary-dark);
+    }
+
+    h3 {
+      font-size: 19px;
+      margin: 18px 0 8px;
+      color: #24324a;
+    }
+
+    p {
+      margin-bottom: 12px;
+    }
+
+    .hero-tags {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 24px;
+    }
+
+    .tag {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      color: white;
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 14px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 18px;
+    }
+
+    .info-card {
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 18px;
+      border: 1px solid #d5e3ff;
+    }
+
+    .info-card strong {
+      display: block;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .timeline {
+      border-left: 3px solid var(--primary);
+      padding-left: 20px;
+      margin-top: 12px;
+    }
+
+    .timeline-item {
+      margin-bottom: 18px;
+    }
+
+    .timeline-item span {
+      display: inline-block;
+      font-size: 13px;
+      color: var(--primary-dark);
+      font-weight: 700;
+      background: var(--soft);
+      padding: 4px 9px;
+      border-radius: 999px;
+      margin-bottom: 6px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 12px;
+      overflow: hidden;
+      border-radius: 12px;
+    }
+
+    th, td {
+      padding: 13px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: left;
+    }
+
+    th {
+      background: #1e3a8a;
+      color: white;
+    }
+
+    tr:nth-child(even) td {
+      background: #f8fbff;
+    }
+
+    .quote {
+      background: #f8fbff;
+      border-left: 5px solid var(--primary);
+      padding: 18px 20px;
+      border-radius: 12px;
+      color: #334155;
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 30px 20px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    @media (max-width: 640px) {
+      header h1 {
+        font-size: 32px;
+      }
+
+      section {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Edward Yuchen Shi</h1>
+    <p>AS-1 student interested in Civil Engineering, structural design, architecture, physics, economics, and practical problem-solving.</p>
+    <div class="hero-tags">
+      <span class="tag">Civil Engineering</span>
+      <span class="tag">Physics</span>
+      <span class="tag">Architecture</span>
+      <span class="tag">Economics</span>
+    </div>
+  </header>
+
+  <nav>
+    <div class="nav-inner">
+      <a href="#about">About</a>
+      <a href="#interests">Interests</a>
+      <a href="#activities">Activities</a>
+      <a href="#awards">Awards</a>
+      <a href="#strengths">Strengths</a>
+      <a href="#goals">Goals</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="about">
+      <h2>About Me</h2>
+      <div class="grid">
+        <div class="info-card">
+          <strong>English Name</strong>
+          Edward
+        </div>
+        <div class="info-card">
+          <strong>Pinyin Name</strong>
+          Yuchen Shi
+        </div>
+        <div class="info-card">
+          <strong>Class</strong>
+          AS-1
+        </div>
+        <div class="info-card">
+          <strong>Academic Interest</strong>
+          Civil Engineering
+        </div>
+      </div>
+      <p style="margin-top: 20px;">I am an AS-level student with a strong interest in Civil Engineering. My interest comes from architecture, structural design, and the way buildings combine appearance, function, safety, and engineering support. I am especially interested in buildings with distinctive design features and strong visual character.</p>
+    </section>
+
+    <section id="interests">
+      <h2>Academic and Personal Interests</h2>
+      <p>My interest in Civil Engineering has grown through both personal observation and family influence. My parents work in fields related to construction cost estimation and project budgeting, which helped me understand that construction projects need design ideas, cost control, planning, materials, labour, and management.</p>
+      <p>I also enjoy observing landmark buildings and hotels with strong design features. I pay attention to exterior shape, interior space, materials, lighting, and how design affects people’s experience inside a building.</p>
+      <p>Outside engineering, I enjoy following economic and business news. This helps me understand how construction, investment, and urban development connect with the wider economy.</p>
+    </section>
+
+    <section id="activities">
+      <h2>Clubs and Activities</h2>
+      <div class="timeline">
+        <div class="timeline-item">
+          <span>2025–2026</span>
+          <h3>Financial Association</h3>
+          <p>Developed interest in business, finance, and investment-related thinking.</p>
+        </div>
+        <div class="timeline-item">
+          <span>2024–2025</span>
+          <h3>Architectural Research and Study Society</h3>
+          <p>Visited the Nanjing Ming City Wall Museum and studied the structure, materials, and historical design of the city wall.</p>
+        </div>
+        <div class="timeline-item">
+          <span>2025–2026</span>
+          <h3>Economic Society</h3>
+          <p>Built a broader understanding of markets, investment, and real-world economic issues.</p>
+        </div>
+        <div class="timeline-item">
+          <span>2025–2026</span>
+          <h3>BPhO Competition</h3>
+          <p>Strengthened physics problem-solving skills and logical thinking.</p>
+        </div>
+        <div class="timeline-item">
+          <span>2024–2025</span>
+          <h3>Physics Bowl Competition</h3>
+          <p>Improved understanding of physics concepts and exam-style application.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="awards">
+      <h2>Competitions and Honours</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Competition / Honour</th>
+            <th>Achievement / Outcome</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>BPhO Competition</td>
+            <td>Bronze</td>
+          </tr>
+          <tr>
+            <td>Physics Bowl</td>
+            <td>Gold</td>
+          </tr>
+          <tr>
+            <td>Wharton Global High School Investment Competition</td>
+            <td>Participation</td>
+          </tr>
+          <tr>
+            <td>SMC</td>
+            <td>Silver</td>
+          </tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="strengths">
+      <h2>Academic Strengths</h2>
+      <div class="grid">
+        <div class="info-card">
+          <strong>Analytical Thinking</strong>
+          I try to understand the logic behind each step instead of only finding the final answer.
+        </div>
+        <div class="info-card">
+          <strong>Learning from Mistakes</strong>
+          I review diagrams, directions, units, and equation choices when I make mistakes.
+        </div>
+        <div class="info-card">
+          <strong>Curiosity</strong>
+          I connect classroom knowledge with buildings, structures, and real engineering problems.
+        </div>
+        <div class="info-card">
+          <strong>Responsibility</strong>
+          I take problem-solving seriously and try to improve through practice and self-study.
+        </div>
+      </div>
+      <div class="quote">
+        Physics has helped me learn how to turn a real situation into a clear model. Before calculating, I try to identify the object, the forces acting on it, and the direction of motion.
+      </div>
+    </section>
+
+    <section id="goals">
+      <h2>Future Goals</h2>
+      <p>I hope to study Civil Engineering and develop a deeper understanding of architectural design, structural engineering, and construction project management. My long-term goal is to take part in the design and construction of a distinctive building that combines creative ideas, practical function, and structural safety.</p>
+      <p>I do not see Civil Engineering only as construction work. I see it as a field that connects creativity, physics, design, cost control, planning, materials, and real human needs.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2026 Edward Yuchen Shi | Student Profile Website</p>
+  </footer>
+</body>
+</html>
