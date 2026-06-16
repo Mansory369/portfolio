@@ -1,380 +1,599 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Edward Yuchen Shi | Student Profile</title>
+  <title>Edward Yuchen Shi | Civil Engineering Portfolio</title>
+  <meta name="description" content="An architecture-inspired academic portfolio for Edward Yuchen Shi, focused on civil engineering, physics, structural thinking, architecture and design." />
   <style>
     :root {
-      --bg: #f4f7fb;
-      --card: #ffffff;
-      --text: #172033;
-      --muted: #5f6c7b;
-      --primary: #2563eb;
-      --primary-dark: #1e40af;
-      --line: #d8e0ee;
-      --soft: #eaf1ff;
+      --ink: #101722;
+      --ink-soft: #314056;
+      --muted: #758197;
+      --paper: #f7f3eb;
+      --paper-2: #efe7da;
+      --stone: #d7c7b0;
+      --bronze: #b98249;
+      --bronze-dark: #7b4b26;
+      --blueprint: #0c2a47;
+      --blueprint-2: #123b61;
+      --glass: rgba(255,255,255,.68);
+      --white: #fffaf2;
+      --line: rgba(16, 23, 34, .12);
+      --shadow: 0 30px 80px rgba(16, 23, 34, .16);
+      --shadow-soft: 0 18px 50px rgba(16, 23, 34, .10);
+      --radius-xl: 34px;
+      --radius-lg: 24px;
+      --radius-md: 16px;
     }
 
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: Arial, Helvetica, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.6;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background:
+        linear-gradient(90deg, rgba(16,23,34,.035) 1px, transparent 1px),
+        linear-gradient(180deg, rgba(16,23,34,.035) 1px, transparent 1px),
+        radial-gradient(circle at 15% -10%, rgba(185,130,73,.28), transparent 35rem),
+        radial-gradient(circle at 100% 8%, rgba(12,42,71,.20), transparent 34rem),
+        linear-gradient(180deg, #fbf7ef 0%, #eee6d8 45%, #f9f5ed 100%);
+      background-size: 42px 42px, 42px 42px, auto, auto, auto;
+      line-height: 1.68;
+      overflow-x: hidden;
     }
 
-    header {
-      background: linear-gradient(135deg, #1e3a8a, #2563eb);
-      color: white;
-      padding: 70px 20px;
-      text-align: center;
+    a { color: inherit; }
+    .shell { width: min(1180px, calc(100% - 38px)); margin: 0 auto; }
+
+    .noise {
+      position: fixed; inset: 0; z-index: -2; pointer-events: none;
+      opacity: .42;
+      background-image:
+        radial-gradient(rgba(16,23,34,.08) .6px, transparent .6px);
+      background-size: 5px 5px;
+      mix-blend-mode: multiply;
     }
 
-    header h1 {
-      font-size: 42px;
-      margin-bottom: 12px;
-      letter-spacing: 0.5px;
+    .topbar {
+      position: sticky; top: 0; z-index: 30;
+      backdrop-filter: blur(18px);
+      background: rgba(247, 243, 235, .74);
+      border-bottom: 1px solid rgba(16, 23, 34, .1);
     }
-
-    header p {
-      font-size: 18px;
-      max-width: 760px;
-      margin: 0 auto;
-      opacity: 0.95;
+    .nav {
+      width: min(1180px, calc(100% - 38px)); margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px;
+      padding: 15px 0;
     }
-
-    nav {
-      background: white;
-      border-bottom: 1px solid var(--line);
-      position: sticky;
-      top: 0;
-      z-index: 10;
+    .mark {
+      display: flex; align-items: center; gap: 12px; text-decoration: none;
+      font-weight: 850; letter-spacing: -.035em;
     }
-
-    nav .nav-inner {
-      max-width: 1080px;
-      margin: 0 auto;
-      display: flex;
-      justify-content: center;
-      gap: 26px;
-      padding: 14px 20px;
-      flex-wrap: wrap;
+    .mark-symbol {
+      width: 38px; height: 38px; border-radius: 13px;
+      background: linear-gradient(135deg, var(--blueprint), var(--bronze));
+      display: grid; place-items: center; color: white; box-shadow: 0 12px 30px rgba(12,42,71,.22);
+      font-family: Georgia, serif;
     }
-
-    nav a {
-      color: var(--primary-dark);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 15px;
+    .nav-links { display: flex; align-items: center; gap: 20px; flex-wrap: wrap; justify-content: flex-end; }
+    .nav-links a {
+      text-decoration: none; color: var(--ink-soft); font-size: 13px; font-weight: 750;
+      letter-spacing: .01em;
     }
+    .nav-links a:hover { color: var(--bronze-dark); }
 
-    nav a:hover {
-      color: var(--primary);
+    .hero { padding: 78px 0 54px; position: relative; }
+    .hero-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 26px; align-items: stretch; }
+    .hero-main {
+      position: relative; overflow: hidden;
+      min-height: 620px;
+      border-radius: 46px;
+      padding: 54px;
+      background:
+        linear-gradient(rgba(255,255,255,.055) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.055) 1px, transparent 1px),
+        radial-gradient(circle at 100% 0%, rgba(185,130,73,.42), transparent 28rem),
+        linear-gradient(135deg, #081626 0%, #0c2a47 48%, #152036 100%);
+      background-size: 31px 31px, 31px 31px, auto, auto;
+      color: #fff7ea;
+      box-shadow: var(--shadow);
+      isolation: isolate;
     }
-
-    main {
-      max-width: 1080px;
-      margin: 36px auto;
-      padding: 0 20px 50px;
+    .hero-main::before {
+      content: ""; position: absolute; inset: 24px; border: 1px solid rgba(255,255,255,.18); border-radius: 34px; z-index: -1;
     }
-
-    section {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 30px;
-      margin-bottom: 24px;
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    .hero-main::after {
+      content: ""; position: absolute; right: -90px; bottom: -120px; width: 560px; height: 440px;
+      background:
+        linear-gradient(90deg, transparent 0 18px, rgba(255,255,255,.08) 18px 20px, transparent 20px 54px),
+        linear-gradient(0deg, transparent 0 22px, rgba(255,255,255,.075) 22px 24px, transparent 24px 62px);
+      transform: rotate(-7deg);
+      opacity: .85;
+      z-index: -1;
     }
-
-    h2 {
-      font-size: 26px;
-      margin-bottom: 16px;
-      color: var(--primary-dark);
+    .kicker {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 9px 13px; border: 1px solid rgba(255,255,255,.22); border-radius: 999px;
+      color: #d8c4a6; font-size: 12px; font-weight: 850; text-transform: uppercase; letter-spacing: .16em;
+      background: rgba(255,255,255,.06);
     }
-
-    h3 {
-      font-size: 19px;
-      margin: 18px 0 8px;
-      color: #24324a;
+    .kicker::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--bronze); box-shadow: 0 0 0 5px rgba(185,130,73,.16); }
+    h1 {
+      margin-top: 28px;
+      font-size: clamp(48px, 8vw, 92px);
+      line-height: .88;
+      letter-spacing: -.078em;
+      max-width: 780px;
     }
-
-    p {
-      margin-bottom: 12px;
+    .hero-lead {
+      margin-top: 26px; max-width: 700px;
+      font-size: clamp(17px, 2vw, 21px); color: rgba(255,247,234,.80);
     }
-
-    .hero-tags {
-      display: flex;
-      justify-content: center;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-top: 24px;
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 34px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+      min-height: 48px; padding: 0 18px; border-radius: 999px;
+      text-decoration: none; font-weight: 850; font-size: 14px;
+      border: 1px solid rgba(255,255,255,.18);
     }
+    .btn.primary { background: #fff7ea; color: #0c2a47; }
+    .btn.ghost { color: #fff7ea; background: rgba(255,255,255,.08); }
+    .hero-meta {
+      position: absolute; left: 54px; right: 54px; bottom: 50px;
+      display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+    }
+    .meta-box {
+      padding: 16px 16px 14px; border-radius: 18px;
+      background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14);
+    }
+    .meta-box strong { display: block; font-size: 20px; line-height: 1.1; }
+    .meta-box span { color: rgba(255,247,234,.67); font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .12em; }
 
+    .side-panel { display: grid; gap: 26px; }
+    .portrait-card {
+      min-height: 378px; border-radius: 40px; padding: 28px;
+      background: rgba(255,250,242,.76); border: 1px solid rgba(16,23,34,.10);
+      box-shadow: var(--shadow-soft); position: relative; overflow: hidden;
+    }
+    .portrait-card::before {
+      content: ""; position: absolute; inset: 22px; border-radius: 28px;
+      background:
+        linear-gradient(135deg, transparent 48%, rgba(185,130,73,.18) 48% 51%, transparent 51%),
+        linear-gradient(45deg, transparent 48%, rgba(12,42,71,.10) 48% 51%, transparent 51%);
+      background-size: 42px 42px;
+      opacity: .7;
+    }
+    .building-svg { position: absolute; inset: auto 18px 0 18px; height: 300px; opacity: .96; }
+    .profile-chip {
+      position: relative; z-index: 2;
+      display: inline-flex; align-items: center; gap: 10px;
+      border-radius: 999px; padding: 10px 13px;
+      background: rgba(12,42,71,.92); color: #fff7ea;
+      font-size: 13px; font-weight: 800;
+      box-shadow: 0 18px 40px rgba(12,42,71,.2);
+    }
+    .quote-card {
+      border-radius: 34px; padding: 30px;
+      background: linear-gradient(135deg, rgba(185,130,73,.95), rgba(123,75,38,.96));
+      color: #fff7ea; box-shadow: var(--shadow-soft); position: relative; overflow: hidden;
+    }
+    .quote-card::after { content: "ARCHITECTURE • PHYSICS • DESIGN"; position: absolute; right: -18px; bottom: 14px; font-weight: 900; letter-spacing: .18em; font-size: 11px; opacity: .22; transform: rotate(-90deg); transform-origin: right bottom; }
+    .quote-card p { font-size: 19px; line-height: 1.55; max-width: 420px; }
+    .quote-card span { display: block; margin-top: 18px; color: rgba(255,247,234,.75); font-weight: 800; font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+
+    section { padding: 54px 0; }
+    .section-head { display: grid; grid-template-columns: .55fr 1fr; gap: 28px; align-items: end; margin-bottom: 28px; }
+    .section-label { color: var(--bronze-dark); font-weight: 900; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; }
+    h2 { font-size: clamp(34px, 4vw, 56px); line-height: .98; letter-spacing: -.055em; margin-top: 8px; }
+    .section-head p { color: var(--ink-soft); font-size: 17px; max-width: 690px; }
+
+    .bento { display: grid; grid-template-columns: repeat(12, 1fr); gap: 18px; }
+    .card {
+      border-radius: var(--radius-lg); padding: 28px;
+      background: rgba(255,250,242,.78);
+      border: 1px solid rgba(16,23,34,.10);
+      box-shadow: 0 14px 40px rgba(16,23,34,.07);
+      position: relative; overflow: hidden;
+    }
+    .card.dark {
+      background:
+        linear-gradient(rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.045) 1px, transparent 1px),
+        linear-gradient(135deg, #0c2a47, #09192c);
+      background-size: 26px 26px, 26px 26px, auto;
+      color: #fff7ea;
+    }
+    .card.tall { min-height: 390px; }
+    .span-4 { grid-column: span 4; }
+    .span-5 { grid-column: span 5; }
+    .span-6 { grid-column: span 6; }
+    .span-7 { grid-column: span 7; }
+    .span-8 { grid-column: span 8; }
+    .span-12 { grid-column: span 12; }
+    .card h3 { font-size: 22px; line-height: 1.18; letter-spacing: -.03em; margin-bottom: 12px; }
+    .card p { color: var(--ink-soft); }
+    .card.dark p { color: rgba(255,247,234,.74); }
+    .tag-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 18px; }
     .tag {
-      background: rgba(255, 255, 255, 0.16);
-      border: 1px solid rgba(255, 255, 255, 0.35);
-      color: white;
-      padding: 8px 14px;
-      border-radius: 999px;
-      font-size: 14px;
+      display: inline-flex; padding: 8px 11px; border-radius: 999px;
+      background: rgba(12,42,71,.07); border: 1px solid rgba(12,42,71,.09);
+      color: var(--ink-soft); font-size: 12px; font-weight: 800;
     }
+    .dark .tag { color: #fff7ea; background: rgba(255,255,255,.08); border-color: rgba(255,255,255,.14); }
 
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 18px;
+    .blueprint-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(34px, 4.7vw, 68px);
+      line-height: .95; letter-spacing: -.045em;
     }
+    .technical-list { display: grid; gap: 13px; margin-top: 22px; }
+    .technical-item { display: grid; grid-template-columns: 34px 1fr; gap: 13px; align-items: start; }
+    .dotnum { width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: rgba(185,130,73,.16); color: var(--bronze-dark); font-weight: 900; }
+    .dark .dotnum { background: rgba(255,255,255,.10); color: #e9c595; }
+    .technical-item strong { display: block; margin-bottom: 2px; }
+    .technical-item p { font-size: 14.5px; }
 
-    .info-card {
-      background: var(--soft);
-      border-radius: 14px;
-      padding: 18px;
-      border: 1px solid #d5e3ff;
+    .timeline { display: grid; gap: 16px; }
+    .time-row {
+      display: grid; grid-template-columns: 140px 1fr; gap: 18px;
+      padding: 18px; border-radius: 20px;
+      background: rgba(255,255,255,.48); border: 1px solid rgba(16,23,34,.09);
     }
+    .time-row .year { color: var(--bronze-dark); font-weight: 900; }
+    .time-row h3 { margin-bottom: 4px; }
 
-    .info-card strong {
-      display: block;
-      color: var(--primary-dark);
-      margin-bottom: 6px;
+    .honours-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .honour {
+      padding: 22px; border-radius: 22px;
+      background: rgba(255,255,255,.52); border: 1px solid rgba(16,23,34,.09);
     }
+    .honour strong { display: block; font-size: 18px; line-height: 1.2; }
+    .honour span { display: inline-block; margin-top: 10px; color: var(--bronze-dark); font-weight: 900; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
 
-    ul {
-      padding-left: 20px;
-      margin-top: 8px;
+    .project-visual {
+      height: 310px; border-radius: 24px;
+      background:
+        linear-gradient(rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.08) 1px, transparent 1px),
+        linear-gradient(135deg, #102944, #1a4a70 54%, #b98249 150%);
+      background-size: 24px 24px, 24px 24px, auto;
+      position: relative; overflow: hidden; margin-top: 18px;
     }
+    .project-visual svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 
-    li {
-      margin-bottom: 8px;
+    .statement {
+      font-size: clamp(27px, 3.2vw, 44px);
+      line-height: 1.15; letter-spacing: -.04em;
+      color: #fff7ea;
     }
+    .statement em { color: #e3bd85; font-style: normal; }
 
-    .timeline {
-      border-left: 3px solid var(--primary);
-      padding-left: 20px;
-      margin-top: 12px;
+    .footer { padding: 48px 0 64px; }
+    .footer-card {
+      border-radius: 34px; padding: 32px;
+      background: #101722; color: #fff7ea;
+      display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap;
     }
+    .footer-card p { color: rgba(255,247,234,.68); max-width: 650px; }
 
-    .timeline-item {
-      margin-bottom: 18px;
+    @media (max-width: 920px) {
+      .hero-grid, .section-head { grid-template-columns: 1fr; }
+      .hero-main { min-height: 690px; padding: 38px; }
+      .hero-meta { left: 38px; right: 38px; grid-template-columns: 1fr; }
+      .span-4, .span-5, .span-6, .span-7, .span-8 { grid-column: span 12; }
+      .honours-grid { grid-template-columns: repeat(2, 1fr); }
     }
-
-    .timeline-item span {
-      display: inline-block;
-      font-size: 13px;
-      color: var(--primary-dark);
-      font-weight: 700;
-      background: var(--soft);
-      padding: 4px 9px;
-      border-radius: 999px;
-      margin-bottom: 6px;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 12px;
-      overflow: hidden;
-      border-radius: 12px;
-    }
-
-    th, td {
-      padding: 13px 14px;
-      border-bottom: 1px solid var(--line);
-      text-align: left;
-    }
-
-    th {
-      background: #1e3a8a;
-      color: white;
-    }
-
-    tr:nth-child(even) td {
-      background: #f8fbff;
-    }
-
-    .quote {
-      background: #f8fbff;
-      border-left: 5px solid var(--primary);
-      padding: 18px 20px;
-      border-radius: 12px;
-      color: #334155;
-      margin-top: 12px;
-    }
-
-    footer {
-      text-align: center;
-      padding: 30px 20px;
-      color: var(--muted);
-      font-size: 14px;
-    }
-
-    @media (max-width: 640px) {
-      header h1 {
-        font-size: 32px;
-      }
-
-      section {
-        padding: 22px;
-      }
+    @media (max-width: 620px) {
+      .nav { align-items: flex-start; flex-direction: column; }
+      .nav-links { justify-content: flex-start; gap: 12px; }
+      .hero-main { min-height: 760px; padding: 28px; border-radius: 34px; }
+      .hero-meta { left: 28px; right: 28px; bottom: 28px; }
+      .time-row { grid-template-columns: 1fr; }
+      .honours-grid { grid-template-columns: 1fr; }
+      .card { padding: 22px; }
     }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Edward Yuchen Shi</h1>
-    <p>AS-1 student interested in Civil Engineering, structural design, architecture, physics, economics, and practical problem-solving.</p>
-    <div class="hero-tags">
-      <span class="tag">Civil Engineering</span>
-      <span class="tag">Physics</span>
-      <span class="tag">Architecture</span>
-      <span class="tag">Economics</span>
-    </div>
+  <div class="noise" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <nav class="nav">
+      <a class="mark" href="#home" aria-label="Back to top">
+        <span class="mark-symbol">E</span>
+        <span>Edward Yuchen Shi</span>
+      </a>
+      <div class="nav-links">
+        <a href="#profile">Profile</a>
+        <a href="#engineering">Engineering</a>
+        <a href="#studio">Studio</a>
+        <a href="#honours">Honours</a>
+        <a href="#future">Future</a>
+      </div>
+    </nav>
   </header>
 
-  <nav>
-    <div class="nav-inner">
-      <a href="#about">About</a>
-      <a href="#interests">Interests</a>
-      <a href="#activities">Activities</a>
-      <a href="#awards">Awards</a>
-      <a href="#strengths">Strengths</a>
-      <a href="#goals">Goals</a>
-    </div>
-  </nav>
+  <main id="home">
+    <section class="hero shell">
+      <div class="hero-grid">
+        <div class="hero-main">
+          <div class="kicker">Civil Engineering Portfolio</div>
+          <h1>Designing structures with logic, safety and visual character.</h1>
+          <p class="hero-lead">
+            I am Edward Yuchen Shi, an AS-level student interested in Civil Engineering. My academic direction grows from Physics, architectural observation, economics, and a long-term interest in how buildings combine appearance, function, material choice and structural safety.
+          </p>
+          <div class="hero-actions">
+            <a class="btn primary" href="#engineering">View Engineering Focus</a>
+            <a class="btn ghost" href="#studio">Explore Architecture Story</a>
+          </div>
+          <div class="hero-meta">
+            <div class="meta-box"><span>Student</span><strong>AS-1</strong></div>
+            <div class="meta-box"><span>Interest</span><strong>Civil Engineering</strong></div>
+            <div class="meta-box"><span>Core Lens</span><strong>Physics + Design</strong></div>
+          </div>
+        </div>
 
-  <main>
-    <section id="about">
-      <h2>About Me</h2>
-      <div class="grid">
-        <div class="info-card">
-          <strong>English Name</strong>
-          Edward
+        <aside class="side-panel">
+          <div class="portrait-card">
+            <div class="profile-chip">Architecture • Structure • Urban Ideas</div>
+            <svg class="building-svg" viewBox="0 0 520 360" role="img" aria-label="Abstract architectural building illustration">
+              <defs>
+                <linearGradient id="tower" x1="0" x2="1" y1="0" y2="1">
+                  <stop offset="0" stop-color="#0c2a47"/>
+                  <stop offset="1" stop-color="#b98249"/>
+                </linearGradient>
+              </defs>
+              <path d="M30 322h460" stroke="#101722" stroke-width="3" opacity=".34"/>
+              <path d="M92 322V82l88-42 88 42v240" fill="rgba(12,42,71,.08)" stroke="#0c2a47" stroke-width="3"/>
+              <path d="M268 322V118l72-58 72 58v204" fill="rgba(185,130,73,.11)" stroke="#7b4b26" stroke-width="3"/>
+              <path d="M120 114h120M120 154h120M120 194h120M120 234h120M120 274h120" stroke="#0c2a47" stroke-width="2" opacity=".55"/>
+              <path d="M298 142h84M298 182h84M298 222h84M298 262h84" stroke="#7b4b26" stroke-width="2" opacity=".6"/>
+              <path d="M180 40v282M340 60v262" stroke="url(#tower)" stroke-width="8" opacity=".22"/>
+              <circle cx="180" cy="40" r="7" fill="#b98249"/>
+              <circle cx="340" cy="60" r="7" fill="#0c2a47"/>
+            </svg>
+          </div>
+          <div class="quote-card">
+            <p>“A building is not only a shape. Behind the design, there are forces, materials, load-bearing structures, safety requirements and construction limits.”</p>
+            <span>Personal academic theme</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="profile" class="shell">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Profile</div>
+          <h2>Student identity built around design and engineering.</h2>
         </div>
-        <div class="info-card">
-          <strong>Pinyin Name</strong>
-          Yuchen Shi
+        <p>
+          My interests connect visual architecture with practical problem-solving. I am attracted to buildings with distinctive design features, but I also want to understand how creative ideas are supported by safe engineering, cost control, materials and planning.
+        </p>
+      </div>
+
+      <div class="bento">
+        <article class="card span-7 tall">
+          <h3>Academic Direction</h3>
+          <p>
+            Civil Engineering is my main university interest. I am especially interested in architectural design, structural engineering and construction project management. I do not see engineering as only calculation. I see it as a field where mathematical logic, material choice, safety, cost and design decisions must work together.
+          </p>
+          <div class="technical-list">
+            <div class="technical-item">
+              <div class="dotnum">01</div>
+              <div><strong>Architecture as a starting point</strong><p>I have a long-term interest in buildings with creative forms and strong visual character.</p></div>
+            </div>
+            <div class="technical-item">
+              <div class="dotnum">02</div>
+              <div><strong>Engineering as the support system</strong><p>Physics helps me understand why structures must be safe, stable and efficient.</p></div>
+            </div>
+            <div class="technical-item">
+              <div class="dotnum">03</div>
+              <div><strong>Economics as a practical lens</strong><p>Business and economic news help me connect construction, investment and urban development.</p></div>
+            </div>
+          </div>
+        </article>
+
+        <article class="card dark span-5 tall">
+          <div class="blueprint-title">From visual form to structural thinking.</div>
+          <p style="margin-top:22px;">
+            My family background exposed me to construction cost estimation and project budgeting. This helped me see that real building projects require more than design ideas. They also require planning, cost control, materials, labour and management.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Structural Safety</span>
+            <span class="tag">Cost Awareness</span>
+            <span class="tag">Design Thinking</span>
+            <span class="tag">Urban Development</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="engineering" class="shell">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Engineering Foundation</div>
+          <h2>Physics trains the way I model problems.</h2>
         </div>
-        <div class="info-card">
-          <strong>Class</strong>
-          AS-1
+        <p>
+          AS Physics requires logical thinking, careful observation and the use of scientific principles to solve real-world problems. Mechanics is especially important to me because forces, equilibrium, moments, motion and energy directly connect to civil engineering.
+        </p>
+      </div>
+
+      <div class="bento">
+        <article class="card dark span-8">
+          <h3>My Physics Method</h3>
+          <p>
+            The most valuable lesson I learned in Physics is to analyse a situation before calculating. In mechanics, I learned to identify the object, draw the force diagram, choose a direction and check the equation before using a formula. This habit is closely related to engineering, where a wrong model can lead to a wrong solution.
+          </p>
+          <div class="project-visual">
+            <svg viewBox="0 0 900 360" aria-hidden="true">
+              <path d="M80 285 L250 125 L420 285 Z" fill="none" stroke="rgba(255,247,234,.8)" stroke-width="4"/>
+              <path d="M250 125 L620 72 L810 285 L420 285" fill="none" stroke="rgba(255,247,234,.52)" stroke-width="4"/>
+              <path d="M155 215 H710" stroke="rgba(255,247,234,.32)" stroke-width="3"/>
+              <path d="M250 125 V285 M420 285 V132 M620 72 V285" stroke="rgba(255,247,234,.28)" stroke-width="3"/>
+              <circle cx="250" cy="125" r="9" fill="#e3bd85"/>
+              <circle cx="620" cy="72" r="9" fill="#e3bd85"/>
+              <circle cx="420" cy="285" r="9" fill="#e3bd85"/>
+              <text x="82" y="70" fill="rgba(255,247,234,.7)" font-size="20" font-family="monospace">LOAD • BALANCE • MATERIAL • MODEL</text>
+              <text x="680" y="322" fill="rgba(255,247,234,.52)" font-size="15" font-family="monospace">force diagram</text>
+            </svg>
+          </div>
+        </article>
+
+        <article class="card span-4">
+          <h3>Growth Through Mistakes</h3>
+          <p>
+            Mechanics was challenging when questions changed the situation. I sometimes struggled to decide which forces to include or which equation to use. Correcting force diagrams helped me become more careful and more independent.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Force Diagrams</span>
+            <span class="tag">Model Checking</span>
+            <span class="tag">Step-by-step Logic</span>
+          </div>
+        </article>
+
+        <article class="card span-4">
+          <h3>Academic Strengths</h3>
+          <p>Analytical thinking, responsibility and the ability to learn from mistakes shape my academic work.</p>
+        </article>
+        <article class="card span-4">
+          <h3>Class Contribution</h3>
+          <p>I take problem-solving seriously, ask questions when the logic is unclear and listen to other students’ methods in discussion.</p>
+        </article>
+        <article class="card span-4">
+          <h3>Favourite Unit</h3>
+          <p>Mechanics, because it explains how forces, stability and motion can be used to analyse real structures.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="studio" class="shell">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Architecture Studio</div>
+          <h2>Learning from real buildings and urban history.</h2>
         </div>
-        <div class="info-card">
-          <strong>Academic Interest</strong>
-          Civil Engineering
+        <p>
+          Through the Architectural Research and Study Society, I visited the Nanjing Ming City Wall Museum. That experience helped me observe structure, materials and historical design, while also showing how architecture can carry practical and cultural value.
+        </p>
+      </div>
+
+      <div class="bento">
+        <article class="card span-5">
+          <h3>Nanjing Ming City Wall Museum</h3>
+          <p>
+            During the visit, I learned how ancient construction methods helped create a long-lasting defensive structure. I observed how the wall combined material choices, structural durability, practical use and historical meaning. This made civil engineering feel more concrete to me.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Materials</span>
+            <span class="tag">Durability</span>
+            <span class="tag">Historical Structure</span>
+            <span class="tag">Cultural Value</span>
+          </div>
+        </article>
+
+        <article class="card span-7 dark">
+          <p class="statement">
+            I want to understand how <em>creative design</em> can be supported by safe and practical engineering.
+          </p>
+          <div class="technical-list">
+            <div class="technical-item">
+              <div class="dotnum">A</div>
+              <div><strong>Exterior form</strong><p>How the building communicates visually through shape, proportion and landmark value.</p></div>
+            </div>
+            <div class="technical-item">
+              <div class="dotnum">B</div>
+              <div><strong>Interior experience</strong><p>How space, lighting and materials shape how people feel inside a building.</p></div>
+            </div>
+            <div class="technical-item">
+              <div class="dotnum">C</div>
+              <div><strong>Engineering reality</strong><p>How design must be supported by loads, materials, cost and construction limits.</p></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="honours" class="shell">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Activities & Honours</div>
+          <h2>A profile shaped by science, economics and design.</h2>
+        </div>
+        <p>
+          My activities show a wide but connected interest: Physics supports structural thinking, economics helps me understand real project conditions, and architecture gives direction to my future study.
+        </p>
+      </div>
+
+      <div class="card span-12">
+        <div class="honours-grid">
+          <div class="honour"><strong>BPhO Competition</strong><span>Bronze</span></div>
+          <div class="honour"><strong>Physics Bowl</strong><span>Gold</span></div>
+          <div class="honour"><strong>SMC</strong><span>Silver</span></div>
+          <div class="honour"><strong>Wharton Global High School Investment Competition</strong><span>Participant</span></div>
         </div>
       </div>
-      <p style="margin-top: 20px;">I am an AS-level student with a strong interest in Civil Engineering. My interest comes from architecture, structural design, and the way buildings combine appearance, function, safety, and engineering support. I am especially interested in buildings with distinctive design features and strong visual character.</p>
-    </section>
 
-    <section id="interests">
-      <h2>Academic and Personal Interests</h2>
-      <p>My interest in Civil Engineering has grown through both personal observation and family influence. My parents work in fields related to construction cost estimation and project budgeting, which helped me understand that construction projects need design ideas, cost control, planning, materials, labour, and management.</p>
-      <p>I also enjoy observing landmark buildings and hotels with strong design features. I pay attention to exterior shape, interior space, materials, lighting, and how design affects people’s experience inside a building.</p>
-      <p>Outside engineering, I enjoy following economic and business news. This helps me understand how construction, investment, and urban development connect with the wider economy.</p>
-    </section>
+      <div style="height:18px"></div>
 
-    <section id="activities">
-      <h2>Clubs and Activities</h2>
       <div class="timeline">
-        <div class="timeline-item">
-          <span>2025–2026</span>
-          <h3>Financial Association</h3>
-          <p>Developed interest in business, finance, and investment-related thinking.</p>
+        <div class="time-row">
+          <div class="year">2024–2025</div>
+          <div><h3>Architectural Research and Study Society</h3><p>Explored architectural observation through the Nanjing Ming City Wall Museum visit and connected design with civil engineering.</p></div>
         </div>
-        <div class="timeline-item">
-          <span>2024–2025</span>
-          <h3>Architectural Research and Study Society</h3>
-          <p>Visited the Nanjing Ming City Wall Museum and studied the structure, materials, and historical design of the city wall.</p>
+        <div class="time-row">
+          <div class="year">2024–2025</div>
+          <div><h3>Physics Bowl Competition</h3><p>Strengthened scientific reasoning and problem-solving under timed competition conditions.</p></div>
         </div>
-        <div class="timeline-item">
-          <span>2025–2026</span>
-          <h3>Economic Society</h3>
-          <p>Built a broader understanding of markets, investment, and real-world economic issues.</p>
+        <div class="time-row">
+          <div class="year">2025–2026</div>
+          <div><h3>Financial Association & Economic Society</h3><p>Followed business and economic ideas that connect construction, investment and urban development.</p></div>
         </div>
-        <div class="timeline-item">
-          <span>2025–2026</span>
-          <h3>BPhO Competition</h3>
-          <p>Strengthened physics problem-solving skills and logical thinking.</p>
-        </div>
-        <div class="timeline-item">
-          <span>2024–2025</span>
-          <h3>Physics Bowl Competition</h3>
-          <p>Improved understanding of physics concepts and exam-style application.</p>
+        <div class="time-row">
+          <div class="year">2025–2026</div>
+          <div><h3>BPhO Competition</h3><p>Built confidence in Physics and strengthened the academic foundation for future engineering study.</p></div>
         </div>
       </div>
     </section>
 
-    <section id="awards">
-      <h2>Competitions and Honours</h2>
-      <table>
-        <thead>
-          <tr>
-            <th>Competition / Honour</th>
-            <th>Achievement / Outcome</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>BPhO Competition</td>
-            <td>Bronze</td>
-          </tr>
-          <tr>
-            <td>Physics Bowl</td>
-            <td>Gold</td>
-          </tr>
-          <tr>
-            <td>Wharton Global High School Investment Competition</td>
-            <td>Participation</td>
-          </tr>
-          <tr>
-            <td>SMC</td>
-            <td>Silver</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <section id="strengths">
-      <h2>Academic Strengths</h2>
-      <div class="grid">
-        <div class="info-card">
-          <strong>Analytical Thinking</strong>
-          I try to understand the logic behind each step instead of only finding the final answer.
+    <section id="future" class="shell">
+      <div class="section-head">
+        <div>
+          <div class="section-label">Future Direction</div>
+          <h2>Building a future between structure and imagination.</h2>
         </div>
-        <div class="info-card">
-          <strong>Learning from Mistakes</strong>
-          I review diagrams, directions, units, and equation choices when I make mistakes.
-        </div>
-        <div class="info-card">
-          <strong>Curiosity</strong>
-          I connect classroom knowledge with buildings, structures, and real engineering problems.
-        </div>
-        <div class="info-card">
-          <strong>Responsibility</strong>
-          I take problem-solving seriously and try to improve through practice and self-study.
-        </div>
+        <p>
+          My goal is to study Civil Engineering and later work in a field related to architectural design, structural engineering or construction project management. I hope to participate in designing and building a distinctive structure with innovative ideas and strong visual character.
+        </p>
       </div>
-      <div class="quote">
-        Physics has helped me learn how to turn a real situation into a clear model. Before calculating, I try to identify the object, the forces acting on it, and the direction of motion.
-      </div>
-    </section>
 
-    <section id="goals">
-      <h2>Future Goals</h2>
-      <p>I hope to study Civil Engineering and develop a deeper understanding of architectural design, structural engineering, and construction project management. My long-term goal is to take part in the design and construction of a distinctive building that combines creative ideas, practical function, and structural safety.</p>
-      <p>I do not see Civil Engineering only as construction work. I see it as a field that connects creativity, physics, design, cost control, planning, materials, and real human needs.</p>
+      <div class="bento">
+        <article class="card dark span-12">
+          <p class="statement">
+            I want my future work to connect <em>beauty</em>, <em>safety</em>, <em>function</em> and <em>real-world feasibility</em>.
+          </p>
+          <div class="tag-row">
+            <span class="tag">Civil Engineering</span>
+            <span class="tag">Architectural Design</span>
+            <span class="tag">Structural Engineering</span>
+            <span class="tag">Project Management</span>
+            <span class="tag">Urban Development</span>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 
-  <footer>
-    <p>© 2026 Edward Yuchen Shi | Student Profile Website</p>
+  <footer class="footer shell">
+    <div class="footer-card">
+      <div>
+        <h3>Edward Yuchen Shi</h3>
+        <p>AS-level student portfolio focused on Civil Engineering, Physics, architecture, economics and practical design thinking.</p>
+      </div>
+      <a class="btn primary" href="#home">Back to Top</a>
+    </div>
   </footer>
 </body>
 </html>
